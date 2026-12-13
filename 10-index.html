@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9e8e0">
+<title>99 Clovelly Road, Greenside in 3D</title>
+<meta name="description" content="Walk, cycle, drive and fly around a real Johannesburg suburb built from OpenStreetMap, with one real listing pinned in it.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="map"></div>
+<button class="pin" id="pin" aria-label="99 Clovelly Road, R 3 900 000"><b>R 3.9m</b><i></i><u></u></button>
+
+<div id="loader">
+  <div class="loader-mark"></div>
+  <h1>Greenside, Johannesburg</h1>
+  <p>Building the streets and houses in 3D from OpenStreetMap.</p>
+  <div class="bar"><i id="bar"></i></div>
+</div>
+
+<div id="fatal"><div><b>The 3D world could not start</b><span id="fatalmsg">It needs WebGL. Try Chrome or Safari on a recent phone.</span></div></div>
+
+<div id="modes" role="group" aria-label="How to move">
+  <button data-mode="walk" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="13" cy="4.2" r="2.1"/><path d="M11.4 8.3 8.6 15l3 1.4.7 4.4"/><path d="M13.4 9.6 17 12l-.4 3.4"/><path d="M12.2 11.6 9.4 18"/></svg>Walk</button>
+  <button data-mode="cycle" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="5.6" cy="17" r="3.4"/><circle cx="18.4" cy="17" r="3.4"/><path d="M8.6 17h6.2l-3-6.6H9.4"/><path d="M13.4 10.4 16 17"/><path d="M12 6.2h3.4"/></svg>Cycle</button>
+  <button data-mode="drive" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3.6 15.4h16.8"/><path d="M5.4 15.4 7 9.2h10l1.6 6.2"/><circle cx="7.6" cy="17.6" r="1.6"/><circle cx="16.4" cy="17.6" r="1.6"/></svg>Drive</button>
+  <button data-mode="fly" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 3.2c.9 0 1.4.9 1.4 2v4.1l6.8 3.9v2.1l-6.8-2.1v3.6l2.2 1.7v1.6L12 19.2l-3.6.9v-1.6l2.2-1.7v-3.6L3.8 15.3v-2.1l6.8-3.9V5.2c0-1.1.5-2 1.4-2Z"/></svg>Fly</button>
+</div>
+
+<div id="stick" aria-label="Move"><div id="knob"></div><div id="stick-label">Fly</div></div>
+
+<div id="rail">
+  <button class="railbtn" id="recenter" aria-label="Back to the house"><svg viewBox="0 0 24 24"><path d="M12 4.5v3M12 16.5v3M4.5 12h3M16.5 12h3"/><circle cx="12" cy="12" r="3.6"/></svg></button>
+  <button class="railbtn" id="info" aria-label="About this map">i</button>
+</div>
+
+<div id="credit">© OpenStreetMap</div>
+
+<div id="hint">Drag to look around. Joystick to move.</div>
+
+<div id="card">
+  <img class="thumb" id="cardThumb" alt="99 Clovelly Road, Greenside" src="hero.jpg">
+  <div class="meta" id="cardOpen">
+    <div class="price">R 3 900 000</div>
+    <div class="addr">99 Clovelly Road, Greenside</div>
+    <div class="specs">3 bed · 2.5 bath · 1 086 m² erf</div>
+  </div>
+  <a class="wa" id="cardWa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp about this home"><svg viewBox="0 0 24 24"><path d="M12.04 2.5c-5.23 0-9.48 4.25-9.48 9.48 0 1.67.44 3.3 1.27 4.74L2.5 21.5l4.9-1.28a9.46 9.46 0 0 0 4.64 1.2c5.23 0 9.48-4.25 9.48-9.48S17.27 2.5 12.04 2.5Zm5.5 13.4c-.23.65-1.34 1.24-1.85 1.29-.5.05-1.1.07-1.77-.11-.4-.11-.93-.28-1.6-.58-2.83-1.22-4.67-4.07-4.81-4.26-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.57-.35.76-.35l.55.01c.18 0 .41-.07.64.49.23.56.8 1.95.87 2.09.07.14.12.3.02.49-.09.19-.14.3-.28.47-.14.16-.3.36-.42.48-.14.14-.29.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.16-.19.69-.8.87-1.08.19-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.32.07.12.07.67-.16 1.32Z"/></svg></a>
+</div>
+
+<div id="sheet">
+  <div class="scrim" id="scrim"></div>
+  <div class="panel" role="dialog" aria-label="Listing details">
+    <button class="close" id="closeSheet" aria-label="Close">✕</button>
+    <div class="grab"></div>
+    <img class="hero" src="hero.jpg" alt="Pool and house at 99 Clovelly Road">
+    <div class="body">
+      <h2>R 3 900 000</h2>
+      <p class="sub">99 Clovelly Road, Greenside, Johannesburg</p>
+      <div class="facts">
+        <div class="fact"><b>3</b><span>Bed</span></div>
+        <div class="fact"><b>2.5</b><span>Bath</span></div>
+        <div class="fact"><b>2</b><span>Garage</span></div>
+        <div class="fact"><b>1 086 m²</b><span>Erf</span></div>
+      </div>
+      <div class="chips">
+        <span class="chip">Pool</span><span class="chip">Two-bed flatlet</span><span class="chip">Solar and inverter</span>
+        <span class="chip">Water tank</span><span class="chip">Fibre</span><span class="chip">Single storey</span>
+      </div>
+      <div class="strip">
+        <img src="garden.jpg" alt="Garden and house" loading="lazy">
+        <img src="lounge.jpg" alt="Lounge" loading="lazy">
+        <img src="dining.jpg" alt="Dining room" loading="lazy">
+        <img src="kitchen.jpg" alt="Kitchen" loading="lazy">
+      </div>
+      <div class="actions">
+        <a class="primary" id="sheetWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2.5c-5.23 0-9.48 4.25-9.48 9.48 0 1.67.44 3.3 1.27 4.74L2.5 21.5l4.9-1.28a9.46 9.46 0 0 0 4.64 1.2c5.23 0 9.48-4.25 9.48-9.48S17.27 2.5 12.04 2.5Zm5.5 13.4c-.23.65-1.34 1.24-1.85 1.29-.5.05-1.1.07-1.77-.11-.4-.11-.93-.28-1.6-.58-2.83-1.22-4.67-4.07-4.81-4.26-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.57-.35.76-.35l.55.01c.18 0 .41-.07.64.49.23.56.8 1.95.87 2.09.07.14.12.3.02.49-.09.19-.14.3-.28.47-.14.16-.3.36-.42.48-.14.14-.29.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.16-.19.69-.8.87-1.08.19-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.32.07.12.07.67-.16 1.32Z"/></svg>WhatsApp enquiry</a>
+        <a class="secondary" id="sheetLink" href="#" target="_blank" rel="noopener">Listing</a>
+      </div>
+      <p class="credit">Listing 117846205, EXP South Africa, advertised on Property24 on 24 November 2026. Photos from the same listing. Streets, parks and buildings come from OpenStreetMap contributors (ODbL).</p>
+    </div>
+  </div>
+</div>
+
+<div id="about">
+  <div class="box">
+    <h3>What you are looking at</h3>
+    <p>Greenside, a Johannesburg suburb, rebuilt in 3D from open map data. Every street, park and building footprint comes from OpenStreetMap. Houses are extruded to their tagged height or storey count, and fall back to a single storey where the map records no height, so most houses here stand about 4.6 m tall.</p>
+    <p>One real listing is pinned in it: 99 Clovelly Road, on the market at R 3 900 000 through EXP South Africa (Property24 listing 117846205). The pin sits at the location the listing publishes.</p>
+    <p>Walk, cycle, drive and fly with the joystick or the mode switch. Drag the map to look around. No account and no tracking.</p>
+    <p><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, ODbL. Built with <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>.</p>
+    <button id="aboutClose">Back to the map</button>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
